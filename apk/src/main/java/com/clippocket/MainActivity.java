@@ -53,6 +53,7 @@ public final class MainActivity extends Activity {
         web = new WebView(this);
         web.setBackgroundColor(BACKGROUND);
         web.getSettings().setJavaScriptEnabled(true);
+        web.getSettings().setDomStorageEnabled(true);
         web.getSettings().setAllowFileAccess(false);
         web.getSettings().setAllowContentAccess(false);
         web.addJavascriptInterface(new NativeBridge(), "ClipPocketAndroid");
@@ -63,7 +64,7 @@ public final class MainActivity extends Activity {
             | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
         WindowInsetsController controller = getWindow().getInsetsController();
         if (controller != null) controller.setSystemBarsAppearance(lightBars, lightBars);
-        acceptSharedLink(getIntent());
+        if (state == null) acceptSharedLink(getIntent());
         web.loadUrl(APP_URL);
     }
 
@@ -95,6 +96,15 @@ public final class MainActivity extends Activity {
     }
 
     private final class NativeBridge {
+        @JavascriptInterface public boolean supports(String url) {
+            try {
+                Downloader.normalize(url);
+                return true;
+            } catch (IOException invalid) {
+                return false;
+            }
+        }
+
         @JavascriptInterface public void download(String url, String format) {
             downloader.submit(url, format, (kind, message) -> runOnUiThread(() -> {
                 if (!isDestroyed()) {

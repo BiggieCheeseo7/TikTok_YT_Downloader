@@ -8,6 +8,8 @@ Download `ClipPocket.apk` directly on your phone from the [latest GitHub release
 
 Open `ClipPocket.apk` from **My Files → Downloads** and follow Android's installation prompt. If prompted, allow **Install unknown apps** for the app opening the APK. Open ClipPocket from the launcher, or choose **Share → ClipPocket** from a video app. The installed app includes its download and conversion engine. It runs on the phone and uses the internet to fetch clips.
 
+Turn on **Auto-download shared links** in ClipPocket to save clips automatically when you choose **Share → ClipPocket** in TikTok or YouTube. ClipPocket remembers your MP4 or MP3 choice. Opening TikTok by itself leaves ClipPocket idle.
+
 The APK targets Android 15 and runs on ARM64 phones with Android 11 or later. The private install build uses a development signature. Build sources are in `apk/`. Runtime origins, license texts, and upstream source links are in `apk/src/main/assets/licenses/`.
 
 ### Rebuild the APK

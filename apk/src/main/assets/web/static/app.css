@@ -189,6 +189,41 @@ fieldset { margin: 18px 0 0; padding: 0; border: 0; min-inline-size: 0; }
 }
 .format-option input:focus-visible + .format-tile { outline: 3px solid var(--focus); outline-offset: 3px; }
 
+.auto-download {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 16px;
+  cursor: pointer;
+}
+.auto-download strong { display: block; font-size: 15px; line-height: 1.25; }
+.auto-download small { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; }
+.auto-download input {
+  display: grid;
+  align-items: center;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  padding: 3px;
+  appearance: none;
+  border: 1px solid #7c8798;
+  border-radius: 16px;
+  background: #edf0f3;
+  cursor: pointer;
+}
+.auto-download input::after {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #626b7c;
+  content: '';
+}
+.auto-download input:checked { border-color: var(--ink); background: var(--accent); }
+.auto-download input:checked::after { justify-self: end; background: var(--ink); }
+
 .download-button {
   display: flex;
   justify-content: center;

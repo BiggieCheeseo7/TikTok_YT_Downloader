@@ -1,0 +1,106 @@
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import java.security.MessageDigest
+
+plugins {
+    id 'com.android.application' version '8.9.2'
+}
+
+android {
+    namespace 'com.clippocket'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId 'com.clippocket'
+        minSdk 30
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packaging {
+        jniLibs {
+            // The downloader runs these binaries from the extracted library directory.
+            useLegacyPackaging = true
+            keepDebugSymbols += ['**/*.zip.so']
+        }
+    }
+}
+
+def ffmpegAar = providers.gradleProperty('clippocketFfmpegAar').map { file(it) }
+    .orElse(layout.buildDirectory.file('native/ffmpeg-0.18.1-16k.aar').map { it.asFile })
+
+def requirePreparedFfmpeg = tasks.register('requirePreparedFfmpeg') {
+    doLast {
+        if (!ffmpegAar.get().isFile()) {
+            throw new GradleException('Prepare the 16 KB-aligned FFmpeg AAR with apk/tools/prepare_ffmpeg.py before building.')
+        }
+    }
+}
+
+tasks.matching { it.name == 'preBuild' }.configureEach {
+    dependsOn requirePreparedFfmpeg
+}
+
+dependencies {
+    implementation 'io.github.junkfood02.youtubedl-android:library:0.18.1'
+    implementation files(ffmpegAar)
+}
+
+abstract class PrepareYtDlp extends DefaultTask {
+    @Input
+    abstract Property<String> getReleaseVersion()
+
+    @Input
+    abstract Property<String> getChecksum()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDirectory()
+
+    @TaskAction
+    void prepare() {
+        def raw = outputDirectory.dir('raw').get().asFile
+        raw.mkdirs()
+        def destination = new File(raw, 'ytdlp')
+        def temporary = File.createTempFile('yt-dlp', '.download', raw)
+
+        try {
+            def release = releaseVersion.get()
+            def url = new URI("https://github.com/yt-dlp/yt-dlp/releases/download/${release}/yt-dlp").toURL()
+            def connection = url.openConnection()
+            connection.connectTimeout = 15000
+            connection.readTimeout = 30000
+            connection.inputStream.withCloseable { input ->
+                Files.copy(input, temporary.toPath(), StandardCopyOption.REPLACE_EXISTING)
+            }
+
+            def actual = MessageDigest.getInstance('SHA-256').digest(temporary.bytes).encodeHex().toString()
+            if (actual != checksum.get()) {
+                throw new GradleException("yt-dlp ${release} failed SHA-256 verification")
+            }
+            Files.move(temporary.toPath(), destination.toPath(), StandardCopyOption.REPLACE_EXISTING)
+        } finally {
+            temporary.delete()
+        }
+    }
+}
+
+def prepareYtDlp = tasks.register('prepareYtDlp', PrepareYtDlp) {
+    releaseVersion.set('2026.11.23')
+    checksum.set('e8665ed64d6b9172773e812f891fb707a0cb1ee8d9ef4fc1acb00cabee4c5256')
+    outputDirectory.set(layout.buildDirectory.dir('generated/yt-dlp/res'))
+}
+
+androidComponents.onVariants(androidComponents.selector().all()) { variant ->
+    variant.sources.res.addGeneratedSourceDirectory(prepareYtDlp) { task -> task.outputDirectory }
+}

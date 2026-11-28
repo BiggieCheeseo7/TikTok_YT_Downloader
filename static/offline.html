@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111a2b">
+    <title>Offline · ClipPocket</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        background: #111a2b;
+        color: #e5edf9;
+        font: 1rem/1.6 system-ui, sans-serif;
+      }
+      body {
+        display: grid;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0;
+        place-items: center;
+      }
+      main {
+        max-inline-size: 24rem;
+        margin: 1.25rem;
+        padding: clamp(1.5rem, 6vw, 2.5rem);
+        border: 1px solid #40516e;
+        border-radius: 1.5rem;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(1.5rem, 6vw, 2rem);
+        line-height: 1.2;
+      }
+      p {
+        margin: 0.75rem 0 1.5rem;
+      }
+      a {
+        display: inline-flex;
+        min-height: 3rem;
+        align-items: center;
+        padding: 0 1rem;
+        border-radius: 0.75rem;
+        background: #dcf879;
+        color: #111a2b;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      a:focus-visible {
+        outline: 2px solid #e5edf9;
+        outline-offset: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>ClipPocket is offline</h1>
+      <p>Connect to the internet or make sure your ClipPocket server is running, then try again.</p>
+      <a href="/">Try again</a>
+    </main>
+  </body>
+</html>

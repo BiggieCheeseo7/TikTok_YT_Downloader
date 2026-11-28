@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111a2b">
+  <meta name="description" content="Download YouTube Shorts and TikTok clips as MP4 video or MP3 audio with ClipPocket.">
+  <title>ClipPocket</title>
+  <link rel="manifest" href="/static/manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="icon" href="/static/icon-192.png">
+  <link rel="apple-touch-icon" href="/static/icon-192.png">
+  <link rel="stylesheet" href="/static/app.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="ClipPocket home">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M5 21h14"/></svg></span>
+        <span>ClipPocket</span>
+      </a>
+      <button id="install" class="install-button" type="button" aria-haspopup="dialog">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M5 21h14"/></svg>
+        Install
+      </button>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="headline">
+        <h1 id="headline">Save the clips<br><span class="highlight">you love</span>.</h1>
+        <p>Download YouTube Shorts and TikTok clips as video or audio.</p>
+      </section>
+
+      <form class="panel" id="download-form" novalidate>
+        <label class="field-label" for="video-url">Video link</label>
+        <div class="link-field">
+          <svg class="link-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4 4 0 0 0 6 .4l4-4a4 4 0 0 0-5.7-5.7l-2.3 2.3m2 5a4 4 0 0 0-6-.4l-4 4a4 4 0 0 0 5.7 5.7l2.3-2.3"/></svg>
+          <input id="video-url" name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="4096" placeholder="Paste a video link" required>
+          <button class="paste-button" id="paste" type="button"><span>Paste</span></button>
+        </div>
+
+        <fieldset>
+          <legend class="field-label">Format</legend>
+          <div class="format-options">
+            <label class="format-option">
+              <input type="radio" name="format" value="mp4" checked>
+              <span class="format-tile">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg>
+                <span><strong>MP4</strong><small>Video</small></span>
+              </span>
+            </label>
+            <label class="format-option">
+              <input type="radio" name="format" value="mp3">
+              <span class="format-tile">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-3v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="15" r="3"/></svg>
+                <span><strong>MP3</strong><small>Audio</small></span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <button id="download" class="download-button" type="submit">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-6-6 6 6-6 6"/></svg>
+          <span id="download-label">Download</span>
+        </button>
+        <div class="status" id="status" aria-live="polite" aria-atomic="true" hidden>
+          <span id="status-text"></span> <a id="save-again" hidden>Save again</a>
+        </div>
+      </form>
+
+      <ul class="platforms" aria-label="Supported platforms">
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 28 22"><rect x="0" y=".5" width="28" height="21" rx="6" fill="#ff1607"/><path d="m11 6 8 5-8 5z" fill="white"/></svg>
+          YouTube Shorts
+        </li>
+        <li>
+          <svg class="tiktok-icon" aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke-linecap="square" stroke-linejoin="round" stroke-width="3.7"><path d="M15.7 4v15a5 5 0 1 1-5-5m5-10a7 7 0 0 0 7 7" stroke="#04cdd4"/><path d="M17.3 5.5v15a5 5 0 1 1-5-5m5-10a7 7 0 0 0 7 7" stroke="#ff3157"/><path d="M16.4 4.5v15a5 5 0 1 1-5-5m5-10a7 7 0 0 0 7 7" stroke="#111a2b"/></svg>
+          TikTok
+        </li>
+      </ul>
+      <p class="note">Only download clips you own or have permission to save.</p>
+    </main>
+  </div>
+
+  <dialog id="install-help" aria-labelledby="install-title" aria-describedby="install-instructions">
+    <h2 id="install-title">Install ClipPocket</h2>
+    <p id="install-instructions"></p>
+    <form method="dialog"><button class="download-button" autofocus>Done</button></form>
+  </dialog>
+</body>
+</html>

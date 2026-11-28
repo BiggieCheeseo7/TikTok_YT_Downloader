@@ -1,0 +1,27 @@
+ClipPocket Android distribution
+
+The combined APK is distributed under GPL version 3. The ClipPocket source
+files covered by the repository's Apache-2.0 license keep that license.
+
+* youtubedl-android 0.18.1 by yausername and contributors (GPL-3.0).
+  https://github.com/yausername/youtubedl-android/tree/0.18.1
+  https://repo.maven.apache.org/maven2/io/github/junkfood02/youtubedl-android/
+  The tagged source includes the Android build and binary packaging instructions.
+* FFmpeg 7.1.1 (GPL-3.0-or-later build) and CPython 3.12.11 Android runtime
+  files from that same upstream release. The build recipes and patches come
+  from Termux.
+  https://github.com/yausername/youtubedl-android/blob/0.18.1/BUILD_FFMPEG.md
+  https://github.com/yausername/youtubedl-android/blob/0.18.1/BUILD_PYTHON.md
+  https://github.com/termux/termux-packages
+  https://ffmpeg.org/releases/ffmpeg-7.1.1.tar.xz
+  https://www.python.org/ftp/python/3.12.11/Python-3.12.11.tar.xz
+* QuickJS 2025-04-26 from the youtubedl-android release (MIT).
+  https://bellard.org/quickjs/quickjs-2025-04-26.tar.xz
+* yt-dlp 2026.11.23 and its distributed Python zipapp and JavaScript components.
+  https://github.com/yt-dlp/yt-dlp/tree/2026.11.23
+  https://github.com/yt-dlp/yt-dlp-ejs/tree/0.8.0
+  https://github.com/yt-dlp/yt-dlp/blob/2026.11.23/LICENSE
+* libwebp 1.6.0 rebuilt for 16 KiB alignment (BSD-3-Clause).
+  https://chromium.googlesource.com/webm/libwebp/+/refs/tags/v1.6.0
+* Geist font (SIL Open Font License). See assets/web/static/GEIST-LICENSE.txt.
+  https://github.com/vercel/geist-font
